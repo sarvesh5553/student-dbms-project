@@ -1,0 +1,16 @@
+-- Functions (MySQL)
+USE student_dbms;
+
+DELIMITER //
+CREATE OR REPLACE FUNCTION fn_grade(m INT)
+RETURNS VARCHAR(2) DETERMINISTIC
+BEGIN
+  DECLARE g VARCHAR(2);
+  IF m >= 85 THEN SET g='A';
+  ELSEIF m >= 70 THEN SET g='B';
+  ELSEIF m >= 50 THEN SET g='C';
+  ELSE SET g='F';
+  END IF;
+  RETURN g;
+END //
+DELIMITER ;
